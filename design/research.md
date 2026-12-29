@@ -1,4 +1,4 @@
-# Research — the stack we bind: Ktorm 4.1, Vaadin 25.2, Hibernate Validator 9
+# Research — the stack we bind: Ktorm 4.2, Vaadin 25.4, Hibernate Validator 9
 
 What the things we don't own actually do. About *them*, never us: a sentence starting "we chose"
 is a `D_`. `## R_<slug> — <title>`, one claim per bullet, one provenance marker per claim —
@@ -16,7 +16,7 @@ entry, re-read it against the one above and cut what the provenance markers alre
 
 - HV 9 runs constraints declared on the getters of an interface-typed bean — which is what a Ktorm
   entity is — both through `Validator.validate` and through `BeanValidationBinder`.
-  **[verified 2026-09-15, hibernate-validator 9.1.0.Final]**, `ActiveEntityTest`,
+  **[verified 2026-12-29, hibernate-validator 9.2.0.Final]**, `ActiveEntityTest`,
   `BinderTests.validationWorks`
 - HV 8 did not, which is where the 9+ floor comes from. Attributed to Hibernate
   [HV-2018](https://hibernate.atlassian.net/browse/HV-2018); that page renders client-side and
@@ -32,13 +32,14 @@ entry, re-read it against the one above and cut what the provenance markers alre
 
 ## R_ilike_portability — `org.ktorm.support.postgresql.ilike` outside Postgres
 
-- `ilike` is an ordinary Ktorm expression that renders to the SQL keyword `ilike`; it needs no
-  `PostgreSqlDialect` installed. Neither `AbstractDbTest` nor `testapp`'s `Bootstrap` passes a
-  dialect to `Database.connect`, and the filter tests still produce working SQL.
-  **[verified 2026-09-15, ktorm 4.1.1]**
+- `ilike` renders to the SQL keyword `ilike` through `PostgreSqlDialect`'s formatter. Nobody has to
+  pass that dialect: `Database.connect` without one takes the single `SqlDialect` that
+  `ServiceLoader` finds, and `ktorm-support-postgresql` registers its own. That happens on H2 too;
+  with a second dialect jar on the classpath, Ktorm asks for an explicit choice.
+  **[verified 2026-12-29, ktorm 4.2.1]**, `testapp`'s startup log and the jars' bytecode
 - H2 accepts `ilike` and matches case-insensitively, in its default (non-compatibility) mode —
   which is why the whole filter suite passes on an in-memory H2.
-  **[verified 2026-09-15, H2 2.4.240]**, `EmployeesRouteTest.testNameFilter`
+  **[verified 2026-12-29, H2 2.6.260]**, `EmployeesRouteTest.testNameFilter`
 - MySQL and Oracle have no `ilike` keyword, so the same expression is a syntax error there rather
   than a silently case-sensitive match. Not run against either. **[unverified]**
 

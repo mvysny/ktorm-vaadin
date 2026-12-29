@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     `maven-publish`
     java
     signing
@@ -26,7 +26,7 @@ allprojects {
 }
 
 // The doc-layer tripwires: caps, cites, the CLAUDE.md symlinks. See AGENTS.md, "Design docs".
-val designTripwires by tasks.registering(Exec::class) {
+val designTripwires = tasks.register<Exec>("designTripwires") {
     group = "verification"
     description = "Checks the design docs described in AGENTS.md."
     commandLine("./design/verify_design_tripwires.sh")

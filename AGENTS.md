@@ -43,7 +43,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Conventions
 
-- **Kotlin 2.4 on JDK 21, Gradle.** Dependency coordinates and versions live in `gradle/libs.versions.toml`; the root `build.gradle.kts` pins only the Gradle plugins.
+- **Kotlin 2.5 on JDK 21, Gradle.** Dependency coordinates and versions live in `gradle/libs.versions.toml`; the root `build.gradle.kts` pins only the Gradle plugins.
 - **Vaadin is `compileOnly`** in the library, `testImplementation` for tests — the consumer brings its own Vaadin version.
 - **Tests: JUnit 5 plus Karibu-Testing** for UI assertions; a DB test extends `AbstractDbTest` (H2 in-memory + HikariCP).
 - **A new feature gets a `testapp` route that uses it**, so the demo doubles as the integration test and the README's examples are copied from code that runs.

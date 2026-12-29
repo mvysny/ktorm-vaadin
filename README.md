@@ -26,8 +26,8 @@ bridge that keeps JSR-303 working on interface entities, and filter components t
 See the bundled `:testapp` (run with `./gradlew :testapp:run`) or the larger
 [beverage-buddy-ktorm](https://github.com/mvysny/beverage-buddy-ktorm) example.
 
-**Requirements:** JDK 21+, Kotlin 2.4+, Vaadin 25.2+, Ktorm 4.1+ (CI builds against Vaadin
-25.2.6 only; other versions are untested). Licensed under [MIT](LICENSE).
+**Requirements:** JDK 21+, Kotlin 2.4+, Vaadin 25.2+, Ktorm 4.2+ (CI builds against Vaadin
+25.4.1 only; other versions are untested). Licensed under [MIT](LICENSE).
 Contributions and bug reports welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contents

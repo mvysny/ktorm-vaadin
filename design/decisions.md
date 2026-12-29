@@ -48,7 +48,7 @@ candidates listed — the column names, or the whole select expression.
 
 Case-insensitive prefix matching is what `withStringFilterOn` and every `FilterTextField` example
 does, and Ktorm core has no case-insensitive `like`. The one in `ktorm-support-postgresql` needs
-no dialect installed and works on H2, where every test runs (`R_ilike_portability`), so the module
+no dialect configured and works on H2, where every test runs (`R_ilike_portability`), so the module
 ships as an `api` dependency of the library and the helpers use it unconditionally. Why not
 `lower(col) like lower(?)`, which is valid everywhere: it hides the column behind a function call,
 so an ordinary index on it stops being usable and the consumer needs a functional index instead.
